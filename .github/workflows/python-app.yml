@@ -35,3 +35,13 @@ jobs:
         # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+    
+    - name: Build Docker image
+      uses: docker/build-push-action@v6
+      with:
+          context: .
+          file: ./Dockerfile
+          load: true                      # keep the image on the runner for scanning
+          tags: docker.io/amitsahu16/myfirstiamge:firstamage
