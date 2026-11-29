@@ -7,7 +7,7 @@ app = Flask(__name__)
 @app.route('/')
 def hello():
     """Return a friendly HTTP greeting."""
-    return 'Hello World-amit's world'
+    return 'Hello World-amits world'
 
 @app.errorhandler(500)
 def server_error(e):
